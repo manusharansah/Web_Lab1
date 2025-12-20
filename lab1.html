@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manu Sharan Sah - Computer Engineering Student Portfolio">
+  <title>Manu Sharan Sah | Computer Engineering Portfolio</title>
+  
+  <style>
+    /* CSS Variables for easy theme customization */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #2563eb;
+      --secondary-color: #1e40af;
+      --accent-color: #10b981;
+      --header-height: 72px;
+      --dark-bg: #0f172a;
+      --light-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-height); /* prevents sticky header from covering anchored content */
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #f4f7fb 0%, #eef2ff 100%);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.5rem; }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Sticky navigation bar */
+    header {
+      background-color: var(--dark-bg);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+
+    /* Flexbox navigation layout */
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    /* Animated underline effect on hover */
+    .nav-list a {
+      color: white;
+      transition: var(--transition);
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-color);
+      transition: var(--transition);
+    }
+
+    .nav-list a:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger menu for mobile - hidden by default */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .nav-toggle span {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+      transition: var(--transition);
+    }
+
+    /* Hero section with gradient background */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 6rem 2rem 4rem;
+    }
+
+    /* CSS Grid layout for hero content - 2 columns on desktop */
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* Responsive font sizing using clamp() */
+    .hero-content h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .hero-content .subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    /* Flexbox for tag layout with wrapping */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Glassmorphism effect for tags */
+    .tag {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-block;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: white;
+      color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-outline:hover {
+      background-color: white;
+      color: var(--primary-color);
+    }
+
+    /* Glassmorphism card effect */
+    .hero-card {
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Standard section spacing */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+      position: relative;
+      z-index: 0; /* keep sections behind sticky nav */
+    }
+
+    /* Ensure headings inside sections aren't hidden by the sticky header */
+    .section-header h2 {
+      color: var(--dark-bg);
+      margin-bottom: 0.5rem;
+      scroll-margin-top: 90px;
+    }
+
+    .section-header p {
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    /* Normalize any italic tags used inside section paragraphs to avoid layout shifts */
+    .section-header p i {
+      font-style: normal;
+      font-weight: 600;
+      display: inline-block;
+      margin-left: 0.35rem;
+    }
+
+    /* Section header background and heading color improvements */
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      background: linear-gradient(90deg, rgba(37,99,235,0.04), rgba(16,185,129,0.02));
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+    }
+
+    .section-header h2 {
+      color: var(--primary-color);
+      font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+      letter-spacing: 0.2px;
+      margin-bottom: 0.25rem;
+    }
+
+
+
+    /* Card heading accent */
+    .card h3 {
+      color: var(--secondary-color);
+      margin-bottom: 0.75rem;
+      position: relative;
+      padding-bottom: 0.4rem;
+    }
+
+    .card h3::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 4px;
+      background: var(--accent-color);
+      border-radius: 4px;
+      margin-top: 0.45rem;
+    }
+
+
+    /* CSS Grid with auto-fit for responsive columns */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Card hover effect with transform */
+    .card {
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card h3 {
+      color: var(--dark-bg);
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .card strong {
+      color: var(--text-dark);
+    }
+
+    .highlight {
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    #about {
+      background-color: white;
+    }
+
+    /* Grid layout for skills with auto-fill */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Simple, clean chips for skill items */
+    .skill-item {
+      background-color: #a4b0d6; /* soft light blue */
+      color: #0f172a; /* dark text for contrast */
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 2px 6px rgba(2,6,23,0.06);
+      border: 1px solid rgba(15,23,42,0.04);
+    }
+
+    .skill-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+    }
+
+    footer {
+      background-color: var(--dark-bg);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    footer p {
+      margin-bottom: 0;
+    }
+
+    /* RESPONSIVE DESIGN: Tablet screens (768px and below) */
+    @media screen and (max-width: 768px) {
+      html {
+        font-size: 14px;
+      }
+
+      /* Mobile navigation: vertical menu */
+      .nav-list {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin-top: 1rem;
+      }
+
+      /* Show menu when active class is added via JavaScript */
+      .nav-list.active {
+        display: flex;
+      }
+
+      .nav-list li {
+        padding: 0.8rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Display hamburger menu on tablet/mobile */
+      .nav-toggle {
+        display: flex;
+      }
+
+      /* Single column layout for hero on tablets */
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .tags {
+        justify-content: center;
+      }
+
+      .button-group {
+        justify-content: center;
+      }
+
+      /* Single column grid for all cards */
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 3rem 1.5rem;
+      }
+
+      .hero {
+        padding: 5rem 1.5rem 3rem;
+      }
+    }
+
+    /* RESPONSIVE DESIGN: Mobile screens (480px and below) */
+    @media screen and (max-width: 480px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.25rem; }
+
+      nav {
+        padding: 1rem;
+      }
+
+      .hero {
+        padding: 4rem 1rem 2rem;
+      }
+
+      section {
+        padding: 2.5rem 1rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+
+      /* Full width buttons on mobile */
+      .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+        width: 100%;
+        text-align: center;
+      }
+
+      .button-group {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.8rem;
+      }
+
+      .skill-item {
+        padding: 0.8rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* RESPONSIVE DESIGN: Large desktop screens (1400px and above) */
+    @media screen and (min-width: 1400px) {
+      html {
+        font-size: 18px;
+      }
+
+      section {
+        max-width: 1400px;
+      }
+
+      .hero-container {
+        max-width: 1400px;
+      }
+
+      nav {
+        max-width: 1400px;
+      }
+    }
+
+    /* Print-friendly styles */
+    @media print {
+      header {
+        position: static;
+      }
+
+      .nav-toggle,
+      .button-group {
+        display: none;
+      }
+
+      /* Prevent page breaks inside cards */
+      .card {
+        break-inside: avoid;
+      }
+
+      body {
+        background-color: white;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main navigation header -->
+  <header>
+    <nav>
+      <div class="logo">Manu Sharan Sah</div>
+      <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-list" id="navList">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero banner section -->
+  <section class="hero">
+    <div class="hero-container">
+      <article class="hero-content">
+        <h1>Hi, I'm <strong>Manu Sharan Sah</strong></h1>
+        <p class="subtitle">Computer Engineering Undergraduate | Machine Learning & Software Development Enthusiast</p>
+        
+        <div class="tags">
+          <span class="tag">Rank 1 IOE Entrance 2080</span>
+          <span class="tag">Python & ML</span>
+          <span class="tag">Computer Graphics</span>
+          <span class="tag">Arduino & IoT</span>
+        </div>
+
+        <div class="button-group">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </article>
+
+      <aside class="hero-card">
+        <p>
+          I am currently in my <strong>5th semester of Computer Engineering</strong> at Advanced College of Engineering and Management (Tribhuvan University). With a strong academic background and deep interest in <span class="highlight">Machine Learning, Software Development, and Product Engineering</span>, I actively work on projects that connect mathematics, programming, and real-world problem solving.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About section -->
+  <section id="about">
+    <header class="section-header">
+      <h2>About</h2>
+    </header>
+    <div class="grid-container">
+      <article class="card">
+        <h3>Who I am</h3>
+        <p>
+          I'm currently in my 5th semester at Advanced College of Engineering and Management (Tribhuvan University). I enjoy turning ideas into working prototypes and learning the math behind algorithms. My projects span Python machine learning models, C/C++ applications, and Arduino-based embedded systems.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Quick Facts</h3>
+        <ul>
+          <li><strong>Semester:</strong> 5th</li>
+          <li><strong>Location:</strong> Kathmandu, Nepal</li>
+          <li><strong>Top skills:</strong> Python, C/C++, Machine Learning</li>
+          <li><strong>Open to:</strong> Internships & collaborations</li>
+        </ul>
+        <p style="margin-top:1rem;">
+          <a href="#projects" class="btn btn-primary">See Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Education history -->
+  <section id="education">
+    <header class="section-header">
+      <h2>Education</h2>
+    </header>
+    <div class="grid-container">
+      <article class="card">
+        <h3>Bachelor in Computer Engineering</h3>
+        <p><strong>Advanced College of Engineering and Management (TU)</strong></p>
+        <p>2023 – Present</p>
+        <p class="highlight">GPA: 4.00 (Sem I) | 3.92 (Sem II) | 3.93 (Sem III)</p>
+      </article>
+
+      <article class="card">
+        <h3>+2 Science (NEB)</h3>
+        <p><strong>Moonlight Secondary School</strong></p>
+        <p class="highlight">GPA: 3.96 (XI) | 3.92 (XII)</p>
+      </article>
+
+      <article class="card">
+        <h3>SEE (NEB)</h3>
+        <p><strong>Paribodh Boarding High School</strong></p>
+        <p class="highlight">GPA: 4.00</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Project showcase -->
+  <section id="projects">
+    <header class="section-header">
+      <h2>Projects</h2>
+    </header>
+    <div class="grid-container">
+      <article class="card">
+        <h3>Student Performance Prediction Model</h3>
+        <p>
+          Regression-based ML model predicting students' final scores using academic and lifestyle factors. Built with Python, Pandas, NumPy, and scikit-learn.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>ML & Data Science Models</h3>
+        <p>
+          Linear & Logistic Regression models (from scratch using NumPy), diabetes prediction, data normalization, and gradient descent implementation.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Programming & Embedded Projects</h3>
+        <p>
+          Python games (Hangman), C/C++ applications (Snake Game, Student Management System), Arduino-based Line Following & RC Bot, Solar Tracker, Wireless AC Tester.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Skills and technologies -->
+  <section id="skills">
+    <header class="section-header">
+      <h2>Skills & Technologies</h2>
+    </header>
+    <div class="skills-grid">
+      <div class="skill-item">Python</div>
+      <div class="skill-item">C</div>
+      <div class="skill-item">C++</div>
+      <div class="skill-item">HTML5</div>
+      <div class="skill-item">CSS3</div>
+      <div class="skill-item">JavaScript</div>
+      <div class="skill-item">Machine Learning</div>
+      <div class="skill-item">Data Science</div>
+      <div class="skill-item">MySQL</div>
+      <div class="skill-item">MongoDB</div>
+      <div class="skill-item">Git & GitHub</div>
+      <div class="skill-item">Arduino / ESP8266</div>
+      <div class="skill-item">Unity (Basics)</div>
+    </div>
+  </section>
+
+  <!-- Contact information -->
+  <section id="contact">
+    <header class="section-header">
+      <h2>Get In Touch</h2>
+    </header>
+    <div class="grid-container">
+      <article class="card">
+        <h3>Email</h3>
+        <p><a href="mailto:manu.080bct37@acem.edu.np">manu.080bct37@acem.edu.np</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Phone</h3>
+        <p><a href="tel:+9779863483016">+977-9863483016</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Github</h3>
+        <p><a href="https://github.com/manusharansah" target="_blank" rel="noopener noreferrer">manusharansah</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Manu Sharan Sah </p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle functionality
+    const navToggle = document.getElementById('navToggle');
+    const navList = document.getElementById('navList');
+
+    // Toggle menu when hamburger is clicked
+    navToggle.addEventListener('click', function() {
+      navList.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link
+    const navLinks = navList.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        navList.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
